@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Loomline · Fiber review</title>
+<style>
+:root{--ink:#172c30;--soft:#566c6d;--rule:#ccd6d2;--paper:#f4f6f2;--green:#115f54;--panel:#102126;--gold:#ffc571;--mint:#74e5d1;--mono:ui-monospace,Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 'Segoe UI',system-ui,sans-serif}
+button,select,input{font:inherit;min-height:40px;border-radius:6px}
+button,select{background:#fff;color:var(--ink);border:1px solid #bbc9c4;padding:7px 13px;cursor:pointer;font-size:14px;font-weight:600}
+button:hover{border-color:var(--green);background:#e9f2ed}
+button:disabled{opacity:.52;cursor:default}
+:focus-visible{outline:3px solid #d68711;outline-offset:3px}
+h1,h2,p{margin:0}
+h1{font-size:25px;letter-spacing:-.03em;line-height:1.2}
+h2{font-size:16px}
+header{background:#fff;border-bottom:1px solid var(--rule)}
+.container{width:min(94%,1310px);margin:auto}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.between{justify-content:space-between}
+header .container{min-height:72px;padding:12px 0}
+.brand{font:600 26px Georgia,serif;letter-spacing:-.6px}
+.brand svg{width:37px;height:37px}
+.brand span{font:500 15px 'Segoe UI',sans-serif;letter-spacing:.05px;border-left:1px solid var(--rule);padding-left:15px;margin-left:6px;color:var(--soft)}
+.sub{font-size:13px;color:var(--soft)}
+.mono{font:13px/1.5 var(--mono);font-variant-numeric:tabular-nums}
+.kicker{font:600 11px/1.5 var(--mono);text-transform:uppercase;letter-spacing:1.5px;color:var(--green)}
+.primary,button[aria-pressed=true]{background:var(--green);color:white;border-color:var(--green)}
+.primary:hover,button[aria-pressed=true]:hover{background:#0a493e;color:#fff}
+#notice{margin:20px 0 21px;border-left:3px solid #338474;padding:4px 0 4px 13px;gap:10px 16px}
+#notice p{max-width:890px;flex:1 1 490px;font-size:14px}
+#notice button{margin-left:auto;min-height:34px;padding:5px 12px}
+.workspace{display:grid;grid-template-columns:222px minmax(0,1fr);align-items:start;gap:26px}
+aside{min-width:0;background:#fff;border:1px solid var(--rule);border-radius:10px;overflow:hidden}
+aside .top{padding:15px 15px 11px}
+progress{display:block;height:6px;width:100%;border:0;margin:11px 0 7px;accent-color:var(--green);background:#e3eae6}
+progress::-webkit-progress-bar{background-color:#e3eae6;border-radius:3px}
+progress::-webkit-progress-value{background:var(--green);border-radius:3px}
+#queue{max-height:480px;overflow:auto;scrollbar-width:thin}
+#queue button{display:flex;flex-direction:column;gap:4px;width:100%;align-items:stretch;min-width:0;background:#fff;border:0;padding:12px 13px;border-radius:0;border-left:4px solid transparent;border-top:1px solid #e2e8e4;text-align:left}
+#queue button:hover{background:#f5f8f6}
+#queue button[aria-current=true]{border-left-color:var(--green);background:#e2f1e9}
+.tag{font:600 11px 'Segoe UI',sans-serif;color:#556766}
+.tag.done{color:var(--green)}
+aside .bottom{border-top:1px solid var(--rule);padding:12px 15px}
+aside button .mono{font-size:12px;color:var(--soft)}
+section{min-width:0}
+.controls{margin-bottom:15px}
+.switch{gap:3px;border-radius:8px;padding:3px;border:1px solid var(--rule);background:#fff}
+.switch button{border:none;min-height:34px}
+.stage{padding:17px 18px 11px;background:var(--panel);border-radius:10px;color:#fff}
+.figures{display:grid;grid-template-columns:minmax(0,2.27fr) minmax(0,1fr);gap:19px}
+.figures>div{min-width:0}
+.cap{display:flex;justify-content:space-between;gap:6px;align-items:baseline;font-size:13px;font-weight:600;margin-bottom:7px}
+.cap .mono{color:#a0b4b3;font-size:12px;font-weight:400}
+.band{position:relative;touch-action:pan-y;cursor:crosshair}
+canvas{display:block;width:100%;background:#132426;border:1px solid #536466;border-radius:3px}
+.strip canvas{height:clamp(80px,8.4vw,116px)}
+hr{margin:13px 0;border:0}
+.cross{max-width:285px;margin:0 auto;position:relative}
+.cross canvas{aspect-ratio:1;image-rendering:pixelated}
+.pointer{position:absolute;top:1px;bottom:1px;width:2px;margin-left:-1px;background:var(--gold);box-shadow:0 0 0 1px #18313862;pointer-events:none}
+.mid{position:absolute;left:2px;right:2px;top:50%;border-top:1px dashed var(--mint);pointer-events:none}
+.cross:after{content:"";position:absolute;inset:45% 45%;border:1.5px solid var(--gold);border-radius:50%;box-shadow:0 0 0 1px #26333370;pointer-events:none}
+.bare .pointer,.bare .mid,.bare .cross:after{display:none}
+.bare .cross:after{content:none}
+.bar{display:flex;align-items:center;gap:12px;margin-top:12px}
+.bar button,.stage button{padding:4px 10px;min-height:33px;color:#dfefec;border:1px solid #5a716f;background:transparent}
+.stage button:hover{background:#284342}
+#cursor{flex:1;min-width:35px;width:100%;cursor:pointer;accent-color:var(--gold);height:18px;min-height:30px;margin:0}
+#meter{color:var(--gold);min-width:80px;text-align:right}
+.under{padding-top:11px;margin-top:12px;border-top:1px solid #3b5154}
+.stage .sub,.stage .mono{color:#c3d4d2}
+#coords{font-size:13px}
+.legend{display:flex;gap:11px;flex-wrap:wrap;align-items:center}
+.legend span:before{content:'';display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:5px;background:var(--mint)}
+.legend span:nth-child(2):before{background:var(--gold)}
+.legend span:last-child:before{background:#324e63}
+.properties{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:15px 0 16px}
+.properties div{border-right:1px solid var(--rule);padding-left:12px}
+.properties div:first-child{padding-left:1px}
+.properties div:last-child{border:none}
+.properties b{font:600 16px/1.55 var(--mono);display:block}
+.verdict{padding:15px;border:1px solid var(--rule);border-radius:9px;background:#fff;gap:12px}
+#status{font-size:13px;color:var(--green);font-weight:500;margin:8px 1px 0;min-height:1.6em}
+details{border-top:1px solid var(--rule);font-size:14px;color:var(--soft);margin:16px 0 30px;padding-top:12px}
+summary{font-weight:600;cursor:pointer}
+details p{max-width:860px;margin-top:10px}
+@media(max-width:1030px){.workspace{grid-template-columns:180px minmax(0,1fr);gap:17px}.figures{gap:13px}.cap{font-size:12px}.cap .mono{font-size:11px}.stage{padding:14px}.properties div{padding-left:5px}.verdict{padding:12px}.verdict button{padding:7px 10px}}
+@media(max-width:870px){.workspace{display:flex;flex-direction:column;align-items:stretch}#queue{display:flex;overflow-x:auto}#queue button{flex:0 0 168px}aside .top{padding:10px 14px 5px}aside .bottom{display:none}progress{margin:8px 0;height:4px}#notice{margin:13px 0}#notice button{margin-left:0}.cross{max-width:210px}.strip canvas{height:82px}}
+@media(max-width:630px){header .container{gap:13px}.brand{font-size:24px}.brand span{font-size:14px}.figures{grid-template-columns:1fr}.figures>div:last-child{display:grid;grid-template-columns:100px minmax(0,1fr);gap:10px;align-items:center}.cross{max-width:165px;width:100%;margin:0}.figures>div:last-child .cap{display:grid;font-size:13px}.stage{padding:13px 12px}.container{width:93%}h1{font-size:22px}.strip canvas{height:72px}.bar{gap:7px}.bar button{min-width:31px}#meter{min-width:0;font-size:12px}.properties{grid-template-columns:repeat(2,1fr);gap:10px}.properties div:nth-child(2n){border:none}.properties div{padding-left:2px}.verdict .row{gap:7px}.sub{font-size:12px}#coords{font-size:12px}.controls{gap:11px}.switch button{font-size:13px;padding:6px 10px}.cap .mono{font-size:12px}}
+@media(max-width:360px){.figures>div:last-child{grid-template-columns:76px 1fr}.legend{gap:6px}button{padding:6px 8px;font-size:13px}.bar{gap:4px}.bar button{min-width:26px;padding:3px}.header{gap:5px}.switch{gap:0}#meter{font-size:11px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="container row between">
+    <div class="brand row">
+      <svg aria-hidden="true" viewBox="0 0 40 40" fill="none">
+        <rect x="1" y="1" width="38" height="38" rx="9" fill="#115f54"/>
+        <g stroke-width="2" stroke-linecap="round">
+          <path stroke="#eaf6f1" d="M7 14C19 5 21 23 33 14M7 20C19 11 21 29 33 20M7 26C19 17 21 35 33 26"/>
+          <path stroke="#ffc571" d="M23 7C14 16 28 24 17 33"/>
+        </g>
+      </svg>
+      Loomline <span>Fiber review</span>
+    </div>
+    <div class="row">
+      <button id="load">Open log</button><input type="file" id="file" accept=".json,application/json" hidden>
+      <button id="save" class="primary">Save review log ↓</button>
+    </div>
+  </div>
+</header>
+<main class="container">
+  <div class="row" id="notice">
+    <span class="kicker" id="mode"></span><p id="hint"></p>
+    <button id="focus" hidden>Find the gap</button>
+  </div>
+  <div class="workspace">
+    <aside aria-label="Proposals">
+      <div class="top">
+        <div class="row between"><h2>Shortlist</h2><span class="sub mono" id="total"></span></div>
+        <progress id="progress" aria-label="Paths marked" value="0" max="1"></progress>
+        <p id="progressText" class="sub"></p>
+      </div>
+      <nav aria-label="Select a path" id="queue"></nav>
+      <div class="bottom sub">Mark a path to revisit it later. Save your review log before closing this file.</div>
+    </aside>
+    <section aria-labelledby="name">
+      <div class="controls row between">
+        <div><h1 id="name">Proposed path</h1><p class="sub" id="dimensions"></p></div>
+        <div class="row">
+          <div class="row switch" role="group" aria-label="Image layer">
+            <button id="scan" aria-pressed="false">Scan</button>
+            <button id="mask" aria-pressed="true">Mask</button>
+          </div>
+          <button id="guides" aria-pressed="true">Guides</button>
+        </div>
+      </div>
+      <div class="stage" id="stage">
+        <div class="figures">
+          <div>
+            <div class="cap">Along the path · U<span class="mono" id="extent"></span></div>
+            <div class="band strip"><canvas id="u" aria-label="Straightened longitudinal view in direction U"></canvas><div class="mid"></div><div class="pointer"></div></div>
+            <hr>
+            <div class="cap">Along the path · V<span class="mono">perpendicular to U</span></div>
+            <div class="band strip"><canvas id="v" aria-label="Straightened longitudinal view in direction V"></canvas><div class="mid"></div><div class="pointer"></div></div>
+          </div>
+          <div>
+            <div class="cap">Cross section<span class="mono">33 × 33 voxels</span></div>
+            <div class="cross"><canvas id="uv" aria-label="U by V cross section normal to the path"></canvas></div>
+          </div>
+        </div>
+        <div class="bar">
+          <button id="prev" aria-label="Previous sample">←</button>
+          <input id="cursor" type="range" aria-label="Sample along the path" min="0" max="1" value="0">
+          <button id="next" aria-label="Next sample">→</button>
+          <output for="cursor" class="mono" id="meter"></output>
+        </div>
+        <div class="row between under">
+          <span id="coords" class="mono"></span>
+          <div class="legend sub"><span>Path</span><span>Sample</span><span>Outside crop</span></div>
+        </div>
+      </div>
+      <div class="properties sub">
+        <div>Length<b id="length"></b></div>
+        <div>Interior support<b id="inside"></b></div>
+        <div>Longest join<b id="join"></b></div>
+        <div>Peak turn<b id="bend"></b></div>
+      </div>
+      <div class="row between verdict">
+        <div>
+          <h2>Review decision</h2>
+          <p id="marker" class="sub">Only a bookmark is saved.</p>
+        </div>
+        <div class="row" role="group" aria-label="Mark the current sample">
+          <button data-mark="follow">Follow up</button>
+          <button data-mark="uncertain">Uncertain</button>
+          <button data-mark="aside">Set aside</button>
+          <button id="clear">Clear</button>
+        </div>
+      </div>
+      <p role="status" id="status"></p>
+    </section>
+  </div>
+  <details><summary>Reading the sections and saving decisions</summary>
+    <p>Select a path. Click or drag either strip, or use the slider and arrow keys to move along the line. Toggle Guides to see the image unobstructed. A dark interruption can indicate a gap, an imaging artifact or a tracking error. Verify it in the source volume.</p>
+    <p>The two strips take perpendicular cuts through successive planes normal to the path. Each strip stretches to fill its panel. Use the distance label for length. The square at right shows the selected plane with U across and V down. The coordinate readout is X, Y, Z in the supplied volume, in voxels.</p>
+    <p id="windowInfo"></p>
+    <p>Interior support measures how often a three-voxel-wide cube centered on the sampled path fits the mask, clipping at crop boundaries. A high fraction can still hide a false bridge. No choice here adds an annotation or accepts a winding constraint.</p>
+    <p>Use one mark per proposed path. A new mark replaces its previous sample. Save the JSON log and open it in this same sheet to resume. Loading replaces the visible marks after validation. Log entries include the proposal ID, mark and zero-based sample index. Keep this sheet and logs local. Neither is sent anywhere by this page.</p>
+    <p class="mono" id="signature"></p>
+  </details>
+</main>
+<script type="application/json" id="source">@@SHEET@@</script>
+<script>
+"use strict";
+const el=id=>document.getElementById(id);
+const sheet=JSON.parse(el('source').textContent);
+const digest='@@DIGEST@@';
+const {items,side:n,demo,proposed}=sheet, half=(n-1)/2, area=n*n;
+const marks={follow:'Follow up',uncertain:'Uncertain',aside:'Set aside'};
+const num=i=>String(i).padStart(2,'0');
+const actions=[...document.querySelectorAll('[data-mark]')];
+const say=t=>{el('status').textContent=t};
+let current=0, pos=0, layer=sheet.window?'scan':'mask', buf, log=new Map(), dirty=false;
+const row=()=>items[current];
+const setText=(k,t)=>{el(k).textContent=t};
+const press=(b,on)=>b.setAttribute('aria-pressed',String(on));
+const showLayer=()=>{
+  press(el('scan'),layer==='scan');press(el('mask'),layer==='mask');
+};
+el('scan').hidden=!sheet.window;
+if(demo) {
+  setText('mode','Synthetic example');
+  setText('scan','Simulated scan');
+  setText('hint','One tube has a 14-voxel interruption in the simulated scan. Switch to Mask at the same position to see why a continuous label can mislead.');
+  el('focus').hidden=false;
+} else {
+  setText('mode','Local review');
+  setText('hint',sheet.window?'Compare the supplied CT crop with the segmentation. Check the alignment in your source viewer.':'Mask only. Look for contacts and gaps, then check each proposal against your original scan.');
+}
+setText('windowInfo',sheet.window?
+  'Every '+(demo?'simulated ':'')+'scan view uses the same intensity window, '+sheet.window.map(v=>v.toFixed(2)).join(' to ')+'. The scan uses trilinear interpolation. The mask uses the nearest voxel.':
+  'Mask panels show the nearest voxel. This file has no independent image of the underlying scan.');
+setText('signature','Sheet '+digest.slice(0,16)+' · '+sheet.shape.join(' × ')+' ZYX');
+setText('total',items.length+' of '+proposed);
+el('progress').max=items.length;
+const entries=items.map((a,i)=>{
+  const b=document.createElement('button');
+  b.type='button';
+  const top=document.createElement('span');top.className='row between';
+  const label=document.createElement('span');label.textContent='Path '+num(a.label);
+  const tag=document.createElement('span');tag.className='tag';
+  top.append(label,tag);
+  const desc=document.createElement('span');desc.className='mono';
+  desc.textContent=Math.round(a.length)+' vx · '+a.links+(a.links===1?' join':' joins');
+  b.append(top,desc);
+  b.onclick=()=>select(i);
+  el('queue').appendChild(b);return {b,tag};
+});
+
+function refresh(){
+  entries.forEach(({b,tag},i)=>{
+    const rec=log.get(items[i].uuid);
+    b.setAttribute('aria-current',String(i===current));
+    tag.textContent=rec?marks[rec.mark]:'Unmarked';
+    tag.classList.toggle('done',!!rec);
+  });
+  el('progress').value=log.size;
+  setText('progressText',log.size+' of '+items.length+' marked');
+  const record=log.get(row().uuid);
+  setText('marker',record?marks[record.mark]+' at sample '+(record.index+1):'Choose a mark at this sample.');
+  actions.forEach(b=>press(b,b.dataset.mark===record?.mark));
+  el('clear').disabled=!record;
+}
+function draw(id,w,h,get){
+  const c=el(id);
+  c.width=w;c.height=h;
+  const ctx=c.getContext('2d',{alpha:false});
+  const pixels=ctx.createImageData(w,h);
+  const rgba=pixels.data;
+  for(let y=0;y<h;y++){
+    for(let x=0;x<w;x++){
+      const b=get(x,y);
+      const p=4*(w*y+x);
+      if(b===0){rgba[p]=50;rgba[p+1]=78;rgba[p+2]=99}
+      else if(layer==='mask'){
+        rgba[p]=b===255?224:16;rgba[p+1]=b===255?239:27;rgba[p+2]=b===255?231:31;
+      } else {rgba[p]=rgba[p+1]=rgba[p+2]=b-1}
+      rgba[p+3]=255;
+    }
+  }
+  ctx.putImageData(pixels,0,0);
+}
+function seek(i){
+  const a=row(), m=a.xyz.length;
+  pos=Math.max(0,Math.min(m-1,Math.round(i)));
+  el('cursor').value=String(pos);
+  setText('meter',(pos+1)+' / '+m);
+  el('prev').disabled=pos===0;el('next').disabled=pos===m-1;
+  const xyz=a.xyz[pos];
+  setText('coords',xyz.map((k,j)=>'XYZ'[j]+' '+k.toFixed(1)).join('   ·   '));
+  document.querySelectorAll('.pointer').forEach(p=>p.style.left=(100*(pos+.5)/m)+'%');
+  draw('uv',n,n,(x,y)=>buf[pos*area+y*n+x]);
+}
+function render(){
+  const a=row(),m=a.xyz.length;
+  buf=Uint8Array.from(atob(a[layer]),c=>c.charCodeAt(0));
+  if(buf.length!==m*area)throw Error('Damaged image stack.');
+  showLayer();
+  draw('u',m,n,(x,y)=>buf[x*area+half*n+y]);
+  draw('v',m,n,(x,y)=>buf[x*area+y*n+half]);
+  seek(pos);
+}
+function select(i,at){
+  current=i;
+  const a=row(),m=a.xyz.length;
+  pos=at??log.get(a.uuid)?.index??Math.floor(m/2);
+  el('cursor').max=String(m-1);
+  setText('name','Path '+num(a.label));
+  setText('dimensions',m+' samples · '+a.links+(a.links===1?' join':' joins')+' · '+(demo?'synthetic volume':'unreviewed geometry'));
+  setText('extent','0 – '+Math.round(a.length)+' vx');
+  setText('length',a.length.toFixed(1)+' vx');
+  setText('inside',a.inside.toFixed(1)+'%');
+  setText('join',a.links?a.maxJoin.toFixed(1)+' vx':'None');
+  setText('bend',a.bend.toFixed(1)+'°');
+  refresh();render();
+  revealSelected();
+}
+function revealSelected(){
+  const i=current;
+  const list=el('queue'),b=entries[i].b;
+  if(list.scrollWidth>list.clientWidth)list.scrollLeft=b.offsetLeft-entries[0].b.offsetLeft-(list.clientWidth-b.offsetWidth)/2;
+  else if(b.offsetTop-entries[0].b.offsetTop<list.scrollTop ||
+          b.offsetTop-entries[0].b.offsetTop+b.offsetHeight>list.scrollTop+list.clientHeight)
+    list.scrollTop=b.offsetTop-entries[0].b.offsetTop;
+}
+window.addEventListener('resize',revealSelected);
+el('mask').onclick=()=>{layer='mask';render()};
+el('scan').onclick=()=>{if(sheet.window){layer='scan';render()}};
+el('focus').onclick=()=>{layer='scan';select(...sheet.focus);guides(false)};
+el('cursor').oninput=e=>seek(Number(e.target.value));
+el('prev').onclick=()=>seek(pos-1);el('next').onclick=()=>seek(pos+1);
+function guides(on){
+  el('stage').classList.toggle('bare',!on);
+  press(el('guides'),on);
+}
+el('guides').onclick=()=>guides(el('stage').classList.contains('bare'));
+document.querySelectorAll('.band').forEach(b=>{
+  const move=e=>{
+    const r=b.getBoundingClientRect();
+    seek((e.clientX-r.left)*row().xyz.length/r.width-.5);
+  };
+  b.onpointerdown=e=>{if(e.button===0){b.setPointerCapture(e.pointerId);move(e)}};
+  b.onpointermove=e=>{if(b.hasPointerCapture(e.pointerId))move(e)};
+});
+function record(mark){
+  if(mark)log.set(row().uuid,{mark,index:pos});
+  else log.delete(row().uuid);
+  dirty=true;refresh();say('Changed locally. Save the log to keep these marks.');
+}
+actions.forEach(b=>b.onclick=()=>record(b.dataset.mark));
+el('clear').onclick=()=>record(null);
+el('save').onclick=()=>{
+  const entries=items.filter(a=>log.has(a.uuid)).map(a=>({uuid:a.uuid,...log.get(a.uuid)}));
+  const file=new Blob([JSON.stringify({format:'loomline-review-1',sheet:digest,entries},null,2)+'\n'],{type:'application/json'});
+  const a=document.createElement('a');
+  a.download='loomline-'+digest.slice(0,10)+'.json';a.href=URL.createObjectURL(file);
+  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+  dirty=false;say('Download requested for '+log.size+' marks. Check the file before closing.');
+};
+el('load').onclick=()=>el('file').click();
+el('file').onchange=async e=>{
+  const f=e.target.files[0];e.target.value='';
+  if(!f)return;
+  try{
+    if(f.size>4000000)throw Error();
+    const data=JSON.parse(await f.text());
+    if(data.format!=='loomline-review-1'||data.sheet!==digest||!Array.isArray(data.entries)||
+       data.entries.length>items.length)throw Error();
+    const next=new Map();
+    for(const v of data.entries){
+      const item=items.find(a=>a.uuid===v.uuid);
+      if(!item||next.has(item.uuid)||typeof v.mark!=='string'||!Object.hasOwn(marks,v.mark)||
+        !Number.isInteger(v.index)||v.index<0||v.index>=item.xyz.length)throw Error();
+      next.set(item.uuid,{mark:v.mark,index:v.index});
+    }
+    if(dirty&&!confirm('Replace unsaved marks with this review log?'))return;
+    log=next;dirty=false;
+    const first=items.findIndex(a=>log.has(a.uuid));
+    select(first>=0?first:0);
+    say('Loaded '+log.size+' marks from the matching review log.');
+  }catch(_){say('Unable to open this log. Use a valid log saved from this sheet.')}
+};
+if(demo)select(...sheet.focus);else select(0);
+</script>
+</body>
+</html>

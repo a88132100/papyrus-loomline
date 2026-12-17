@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="490" viewBox="0 0 1080 490" role="img">
+<title>What contributes length on the twelve longest annotated fibers?</title>
+<rect width="1080" height="490" fill="#fafbf8"/>
+<text x="24" y="34" font-family="Arial,sans-serif" font-weight="700" font-size="22" fill="#153138" text-anchor="start">Cross-scroll · Scroll 5</text>
+<text x="1050" y="34" font-family="Arial,sans-serif" font-weight="700" font-size="17" fill="#153138" text-anchor="end">s5_06494_01994_03994_512</text>
+<text x="24" y="66" font-family="Arial,sans-serif" font-weight="400" font-size="16" fill="#153138" text-anchor="start">12 longest references out of 436   ·   In-crop length in voxels   ·   Tolerance 2   ·   Each row follows the same fiber across both panels</text>
+<rect x="24.00" y="88" width="16.00" height="16" fill="#006c61"/>
+<text x="49" y="102" font-family="Arial,sans-serif" font-weight="400" font-size="16" fill="#153138" text-anchor="start">Longest unmerged run</text>
+<rect x="300.00" y="88" width="16.00" height="16" fill="#86c4b8"/>
+<text x="325" y="102" font-family="Arial,sans-serif" font-weight="400" font-size="16" fill="#153138" text-anchor="start">Other unmerged runs</text>
+<rect x="548.00" y="88" width="16.00" height="16" fill="#cd7047"/>
+<text x="573" y="102" font-family="Arial,sans-serif" font-weight="400" font-size="16" fill="#153138" text-anchor="start">Runs with shared IDs</text>
+<rect x="816.00" y="88" width="16.00" height="16" fill="#e3e9e6"/>
+<text x="841" y="102" font-family="Arial,sans-serif" font-weight="400" font-size="16" fill="#153138" text-anchor="start">Uncovered</text>
+<text x="82" y="141" font-family="Arial,sans-serif" font-weight="700" font-size="16" fill="#153138" text-anchor="end">Length</text>
+<text x="104" y="141" font-family="Arial,sans-serif" font-weight="700" font-size="17" fill="#153138" text-anchor="start">Connected components</text>
+<text x="558" y="141" font-family="Arial,sans-serif" font-weight="400" font-size="15" fill="#153138" text-anchor="end">Longest</text>
+<text x="591" y="141" font-family="Arial,sans-serif" font-weight="700" font-size="17" fill="#153138" text-anchor="start">Loomline</text>
+<text x="1045" y="141" font-family="Arial,sans-serif" font-weight="400" font-size="15" fill="#153138" text-anchor="end">Longest</text>
+<text x="82" y="172" font-family="Arial,sans-serif" font-weight="400" font-size="15" fill="#153138" text-anchor="end">600.7</text>
+<rect x="104.00" y="158" width="325.43" height="17" fill="#cd7047"/>
+<rect x="429.43" y="158" width="50.57" height="17" fill="#e3e9e6"/>
+<text x="558" y="172" font-family="Arial,sans-serif" font-weight="700" font-size="15" fill="#153138" text-anchor="end">0.0</text>
+<rect x="591.00" y="158" width="325.43" height="17" fill="#cd7047"/>
+<rect x="916.43" y="158" width="50.57" height="17" fill="#e3e9e6"/>
+<text x="1045" y="172" font-family="Arial,sans-serif" font-weight="700" font-size="15" fill="#153138" text-anchor="end">0.0</text>
+<text x="82" y="196" font-family="Arial,sans-serif" font-weight="400" font-size="15" fill="#153138" text-anchor="end">592.8</text>
+<rect x="104.00" y="182" width="41.32" height="17" fill="#006c61"/>
+<rect x="145.32" y="182" width="22.30" height="17" fill="#86c4b8"/>
+<rect x="167.62" y="182" width="183.23" height="17" fill="#cd7047"/>
+<rect x="350.84" y="182" width="124.18" height="17" fill="#e3e9e6"/>
+<text x="558" y="196" font-family="Arial,sans-serif" font-weight="700" font-size="15" fill="#153138" text-anchor="end">66.0</text>
+<rect x="591.00" y="182" width="85.55" height="17" fill="#006c61"/>
+<rect x="676.55" y="182" width="155.19" height="17" fill="#86c4b8"/>
+<rect x="831.74" y="182" width="6.11" height="17" fill="#cd7047"/>
+<rect x="837.84" y="182" width="124.18" height="17" fill="#e3e9e6"/>
+<text x="1045" y="196" font-family="Arial,sans-serif" font-weight="700" font-size="15" fill="#153138" text-anchor="end">136.7</text>
+<text x="82" y="220" font-family="Arial,sans-serif" font-weight="400" font-size="15" fill="#153138" text-anchor="end">588.6</text>
+<rect x="104.00" y="206" width="364.13" height="17" fill="#cd7047"/>
+<rect x="468.13" y="206" width="4.29" height="17" fill="#e3e9e6"/>
+<text x="558" y="220" font-family="Arial,sans-serif" font-weight="700" font-size="15" fill="#153138" text-anchor="end">0.0</text>
+<rect x="591.00" y="206" width="364.13" height="17" fill="#cd7047"/>
+<rect x="955.13" y="206" width="4.29" height="17" fill="#e3e9e6"/>
+<text x="1045" y="220" font-family="Arial,sans-serif" font-weight="700" font-size="15" fill="#153138" text-anchor="end">0.0</text>
+<text x="82" y="244" font-family="Arial,sans-serif" font-weight="400" font-size="15" fill="#153138" text-anchor="end">583.7</text>
+<rect x="104.00" y="230" width="361.29" height="17" fill="#cd7047"/>
+<rect x="465.29" y="230" width="4.03" height="17" fill="#e3e9e6"/>
+<text x="558" y="244" font-family="Arial,sans-serif" font-weight="700" font-size="15" fill="#153138" text-anchor="end">0.0</text>
+<rect x="591.00" y="230" width="267.61" height="17" fill="#006c61"/>
+<rect x="858.61" y="230" width="93.68" height="17" fill="#cd7047"/>
+<rect x="952.29" y="230" width="4.03" height="17" fill="#e3e9e6"/>
+<text x="1045" y="244" font-family="Arial,sans-serif" font-weight="700" font-size="15" fill="#153138" text-anchor="end">427.6</text>
+<text x="82" y="268" font-family="Arial,sans-serif" font-weight="400" font-size="15" fill="#153138" text-anchor="end">583.0</text>
+<rect x="104.00" y="254" width="320.38" height="17" fill="#cd7047"/>
+<rect x="424.38" y="254" width="44.54" height="17" fill="#e3e9e6"/>
+<text x="558" y="268" font-family="Arial,sans-serif" font-weight="700" font-size="15" fill="#153138" text-anchor="end">0.0</text>
+<rect x="591.00" y="254" width="54.23" height="17" fill="#006c61"/>
+<rect x="645.23" y="254" width="94.92" height="17" fill="#86c4b8"/>
+<rect x="740.15" y="254" width="171.23" height="17" fill="#cd7047"/>
+<rect x="911.38" y="254" width="44.54" height="17" fill="#e3e9e6"/>
+<text x="1045" y="268" font-family="Arial,sans-serif" font-weight="700" font-size="15" fill="#153138" text-anchor="end">86.6</text>
+<text x="82" y="292" font-family="Arial,sans-serif" font-weight="400" font-size="15" fill="#153138" text-anchor="end">582.6</text>
+<rect x="104.00" y="278" width="39.69" height="17" fill="#006c61"/>
+<rect x="143.69" y="278" width="253.05" height="17" fill="#cd7047"/>
+<rect x="396.74" y="278" width="71.90" height="17" fill="#e3e9e6"/>
+<text x="558" y="292" font-family="Arial,sans-serif" font-weight="700" font-size="15" fill="#153138" text-anchor="end">63.4</text>
+<rect x="591.00" y="278" width="39.69" height="17" fill="#006c61"/>
+<rect x="630.69" y="278" width="253.05" height="17" fill="#cd7047"/>
+<rect x="883.74" y="278" width="71.90" height="17" fill="#e3e9e6"/>
+<text x="1045" y="292" font-family="Arial,sans-serif" font-weight="700" font-size="15" fill="#153138" text-anchor="end">63.4</text>
+<text x="82" y="316" font-family="Arial,sans-serif" font-weight="400" font-size="15" fill="#153138" text-anchor="end">580.1</text>
+<rect x="104.00" y="302" width="354.08" height="17" fill="#cd7047"/>
+<rect x="458.08" y="302" width="9.00" height="17" fill="#e3e9e6"/>
+<text x="558" y="316" font-family="Arial,sans-serif" font-weight="700" font-size="15" fill="#153138" text-anchor="end">0.0</text>
+<rect x="591.00" y="302" width="354.08" height="17" fill="#cd7047"/>
+<rect x="945.08" y="302" width="9.00" height="17" fill="#e3e9e6"/>
+<text x="1045" y="316" font-family="Arial,sans-serif" font-weight="700" font-size="15" fill="#153138" text-anchor="end">0.0</text>
+<text x="82" y="340" font-family="Arial,sans-serif" font-weight="400" font-size="15" fill="#153138" text-anchor="end">580.0</text>
+<rect x="104.00" y="326" width="317.09" height="17" fill="#cd7047"/>
+<rect x="421.09" y="326" width="45.93" height="17" fill="#e3e9e6"/>
+<text x="558" y="340" font-family="Arial,sans-serif" font-weight="700" font-size="15" fill="#153138" text-anchor="end">0.0</text>
+<rect x="591.00" y="326" width="5.08" height="17" fill="#006c61"/>
+<rect x="596.08" y="326" width="312.01" height="17" fill="#cd7047"/>
+<rect x="908.09" y="326" width="45.93" height="17" fill="#e3e9e6"/>
+<text x="1045" y="340" font-family="Arial,sans-serif" font-weight="700" font-size="15" fill="#153138" text-anchor="end">8.1</text>
+<text x="82" y="364" font-family="Arial,sans-serif" font-weight="400" font-size="15" fill="#153138" text-anchor="end">579.0</text>
+<rect x="104.00" y="350" width="274.12" height="17" fill="#cd7047"/>
+<rect x="378.12" y="350" width="88.26" height="17" fill="#e3e9e6"/>
+<text x="558" y="364" font-family="Arial,sans-serif" font-weight="700" font-size="15" fill="#153138" text-anchor="end">0.0</text>
+<rect x="591.00" y="350" width="274.12" height="17" fill="#cd7047"/>
+<rect x="865.12" y="350" width="88.26" height="17" fill="#e3e9e6"/>
+<text x="1045" y="364" font-family="Arial,sans-serif" font-weight="700" font-size="15" fill="#153138" text-anchor="end">0.0</text>
+<text x="82" y="388" font-family="Arial,sans-serif" font-weight="400" font-size="15" fill="#153138" text-anchor="end">577.7</text>
+<rect x="104.00" y="374" width="302.00" height="17" fill="#cd7047"/>
+<rect x="406.00" y="374" width="59.59" height="17" fill="#e3e9e6"/>
+<text x="558" y="388" font-family="Arial,sans-serif" font-weight="700" font-size="15" fill="#153138" text-anchor="end">0.0</text>
+<rect x="591.00" y="374" width="8.14" height="17" fill="#006c61"/>
+<rect x="599.14" y="374" width="10.47" height="17" fill="#86c4b8"/>
+<rect x="609.60" y="374" width="283.40" height="17" fill="#cd7047"/>
+<rect x="893.00" y="374" width="59.59" height="17" fill="#e3e9e6"/>
+<text x="1045" y="388" font-family="Arial,sans-serif" font-weight="700" font-size="15" fill="#153138" text-anchor="end">13.0</text>
+<text x="82" y="412" font-family="Arial,sans-serif" font-weight="400" font-size="15" fill="#153138" text-anchor="end">577.3</text>
+<rect x="104.00" y="398" width="358.86" height="17" fill="#cd7047"/>
+<rect x="462.86" y="398" width="2.49" height="17" fill="#e3e9e6"/>
+<text x="558" y="412" font-family="Arial,sans-serif" font-weight="700" font-size="15" fill="#153138" text-anchor="end">0.0</text>
+<rect x="591.00" y="398" width="288.57" height="17" fill="#006c61"/>
+<rect x="879.57" y="398" width="70.29" height="17" fill="#86c4b8"/>
+<rect x="949.86" y="398" width="2.49" height="17" fill="#e3e9e6"/>
+<text x="1045" y="412" font-family="Arial,sans-serif" font-weight="700" font-size="15" fill="#153138" text-anchor="end">461.0</text>
+<text x="82" y="436" font-family="Arial,sans-serif" font-weight="400" font-size="15" fill="#153138" text-anchor="end">576.9</text>
+<rect x="104.00" y="422" width="6.09" height="17" fill="#006c61"/>
+<rect x="110.09" y="422" width="3.40" height="17" fill="#86c4b8"/>
+<rect x="113.49" y="422" width="339.95" height="17" fill="#cd7047"/>
+<rect x="453.44" y="422" width="11.65" height="17" fill="#e3e9e6"/>
+<text x="558" y="436" font-family="Arial,sans-serif" font-weight="700" font-size="15" fill="#153138" text-anchor="end">9.7</text>
+<rect x="591.00" y="422" width="211.11" height="17" fill="#006c61"/>
+<rect x="802.11" y="422" width="138.33" height="17" fill="#86c4b8"/>
+<rect x="940.44" y="422" width="11.65" height="17" fill="#e3e9e6"/>
+<text x="1045" y="436" font-family="Arial,sans-serif" font-weight="700" font-size="15" fill="#153138" text-anchor="end">337.3</text>
+<text x="24" y="472" font-family="Arial,sans-serif" font-weight="400" font-size="16" fill="#153138" text-anchor="start">Bars group lengths by outcome. They do not show spatial order. A shared ID touches at least two reference fibers in this cube.</text>
+</svg>
